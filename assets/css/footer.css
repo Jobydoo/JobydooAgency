@@ -1,0 +1,20 @@
+/* Standalone footer styles for pages that don't load style.css (Tailwind pages:
+   solutions-metiers, logiciel-*). Mirrors the .footer rules in style.css. */
+.footer{background:#0f172a;color:#94a3b8;padding:52px 0 28px;border-top:1px solid #1e293b;font-family:"Plus Jakarta Sans","Inter",system-ui,sans-serif;text-align:left}
+.footer .container{max-width:1180px;width:auto;margin:0 auto;padding:0 20px}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.15fr .95fr;gap:26px}
+.footer h5{color:#fff;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px;font-weight:800}
+.footer p{font-size:.92rem}
+.footer a{color:#94a3b8;display:block;padding:4px 0;transition:color .2s;font-size:.88rem;line-height:1.4;text-decoration:none}
+.footer a:hover{color:#f59e0b}
+.footer .brand{display:inline-flex;align-items:center;gap:8px;color:#fff;margin-bottom:12px;font-size:1.22rem;font-weight:800;letter-spacing:-.025em;line-height:1;padding:0}
+.footer .brand-logo-img{width:32px;height:32px;border-radius:9px;display:block;flex-shrink:0;box-shadow:0 4px 12px rgba(245,158,11,.25)}
+.footer .brand-name{display:inline-flex;align-items:baseline;font-weight:800;font-size:1.22rem;letter-spacing:-.025em;line-height:1}
+.footer .brand-dot{color:#f59e0b!important;margin-left:1px}
+.footer .socials{display:flex;gap:6px;margin-top:12px}
+.footer .socials a{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.08);color:#f59e0b;display:grid;place-items:center;padding:0;font-size:.8rem;font-weight:700}
+.footer .socials a:hover{background:#f59e0b;color:#0f172a}
+.footer-bottom{border-top:1px solid #1e293b;margin-top:34px;padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.76rem;color:#64748b}
+.footer-bottom a{display:inline;padding:0;font-size:inherit}
+@media (max-width:1200px){.footer-grid{grid-template-columns:repeat(2,1fr);gap:24px}}
+@media (max-width:640px){.footer-grid{grid-template-columns:1fr}.footer-bottom{flex-direction:column}.footer-bottom span{min-width:0;overflow-wrap:anywhere}}
