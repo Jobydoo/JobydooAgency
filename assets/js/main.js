@@ -923,6 +923,16 @@
     }
   } catch(e){}
 
+  // Le texte français écrit dans le HTML fait foi : on le mémorise avant toute traduction,
+  // sinon le dictionnaire remplaçait les H1 optimisés au chargement (et Google voyait l'ancien texte).
+  // Exception : les fiches tarifs p1..p8, toujours pilotées par le dictionnaire.
+  var nativeLang = document.documentElement.lang || "fr";
+  function nativeText(el, key){
+    if(/^p\d+\./.test(key)) return null;
+    if(el.__i18nNative === undefined) el.__i18nNative = el.innerHTML;
+    return el.__i18nNative;
+  }
+
   function applyLanguage(lang){
     currentLang = lang;
     try { localStorage.setItem("jobydoo_lang", lang); } catch(e){}
@@ -931,8 +941,10 @@
     // Update all elements with data-i18n
     document.querySelectorAll("[data-i18n]").forEach(function(el){
       var key = el.getAttribute("data-i18n");
-      if(I18N[lang] && I18N[lang][key]){
-        el.innerHTML = I18N[lang][key];
+      var own = nativeText(el, key);
+      var text = (lang === nativeLang && own !== null) ? own : (I18N[lang] && I18N[lang][key]);
+      if(text && el.innerHTML !== text){
+        el.innerHTML = text;
       }
     });
 
