@@ -2375,3 +2375,6 @@ body.no-scroll{overflow:hidden!important;height:100vh!important;height:100dvh!im
   .wheel-arrow-next { right: 4px !important; top: 62px !important; width: 36px !important; height: 36px !important; font-size: 1.25rem !important; }
   .impact-cta-btn { padding: 12px 24px !important; font-size: 0.9rem !important; }
 }
+
+/* Titres centrés (la classe existait dans les pages, pas ici) */
+.text-center { text-align: center; }
